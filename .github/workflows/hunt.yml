@@ -1,0 +1,88 @@
+name: 🔍 AI Hunter - Autonomous Hackathon Scanner
+
+on:
+  schedule:
+    # Run every 6 hours
+    - cron: '0 0,6,12,18 * * *'
+  workflow_dispatch:
+    inputs:
+      companies:
+        description: 'Comma-separated list of companies to hunt (optional)'
+        required: false
+        default: ''
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    
+    steps:
+      - name: 📋 Log Hunt Details
+        run: |
+          echo "🚀 Starting AI Hunter Scan"
+          echo "🔗 Target: ${{ secrets.DEPLOYMENT_URL }}"
+          echo "📅 Timestamp: $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+
+      - name: 🔍 Trigger AI Hunt
+        run: |
+          # Prepare payload
+          if [ -n "${{ github.event.inputs.companies }}" ]; then
+            COMPANIES="${{ github.event.inputs.companies }}"
+            PAYLOAD="{\"companies\": [$(echo $COMPANIES | sed 's/,/\",\"/g' | sed 's/^/\"/;s/$/\"/')]}"
+          else
+            PAYLOAD="{}"
+          fi
+          
+          echo "Payload: $PAYLOAD"
+          
+          # Make request
+          RESPONSE=$(curl -X POST "${{ secrets.DEPLOYMENT_URL }}/api/hunt" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -H "Content-Type: application/json" \
+            -d "$PAYLOAD" \
+            -w "\n%{http_code}" \
+            -s)
+          
+          # Parse response
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          BODY=$(echo "$RESPONSE" | head -n-1)
+          
+          echo "HTTP Status: $HTTP_CODE"
+          echo "Response: $BODY"
+          
+          # Check status
+          if [ "$HTTP_CODE" -eq 200 ]; then
+            echo "✅ Hunt completed successfully"
+            
+            # Extract stats
+            TOTAL_FOUND=$(echo "$BODY" | grep -o '"totalFound":[0-9]*' | head -1 | cut -d: -f2)
+            TOTAL_ADDED=$(echo "$BODY" | grep -o '"totalAdded":[0-9]*' | head -1 | cut -d: -f2)
+            COMPANIES_PROCESSED=$(echo "$BODY" | grep -o '"companiesProcessed":[0-9]*' | head -1 | cut -d: -f2)
+            
+            echo "📊 Results:"
+            echo "   • Companies scanned: $COMPANIES_PROCESSED"
+            echo "   • Opportunities found: $TOTAL_FOUND"
+            echo "   • New challenges added: $TOTAL_ADDED"
+          else
+            echo "❌ Hunt failed with status $HTTP_CODE"
+            exit 1
+          fi
+
+      - name: 📧 Notify on Failure
+        if: failure()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: 1,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '❌ AI Hunter scan failed. Check workflow logs.'
+            })
+
+      - name: 🎉 Success Summary
+        if: success()
+        run: |
+          echo "✨ AI Hunter scan completed successfully!"
+          echo "🎯 Dashboard: ${{ secrets.DEPLOYMENT_URL }}"
+          echo "⏭️  Next scan scheduled automatically"

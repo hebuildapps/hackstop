@@ -1,0 +1,93 @@
+🧠 AI / ML / Agents
+
+Google Solution Challenge — AI / Social Impact — 2025
+
+Google DeepMind Nano Banana AI Hackathon — AI — Sept 6–8 2025
+
+NVIDIA G-Assist Plug-in Hackathon — AI — Oct 16–Nov 13 2025
+
+Agentic AI Unleashed (AWS × NVIDIA) — AI / Cloud — 2025
+
+AI Agents Summit – HackAIthon — AI / Agents — May–June 2025
+
+WeSee AI Hackathon — AI — May–June 2025
+
+Agentic Ethereum Hackathon India — AI + Web3 — 2025
+
+☁️ Cloud / DevOps / Enterprise
+
+Microsoft Imagine Cup — Cloud / AI / Product — 2025
+
+Microsoft Global Hackathon — Enterprise / Cloud — Sept 2025
+
+AWS Generative AI Hackathon — Cloud / AI — 2025
+
+Google Cloud Agentic AI Hackathon — Cloud / AI — Summer 2025
+
+IBM Innovate / IBM Hackathon — Cloud / Enterprise — 2025
+
+IBM Z Day / TechXchange Hackathon — Enterprise / Cloud — Jun–Nov 2025
+
+SAP Hackfest — Enterprise / Cloud — 2025
+
+Windows on Snapdragon AI Hackathon (Qualcomm) — Edge / AI — 2025
+
+🌐 Web2 / Developer Platforms / Open Source
+
+GitLab Hackathon — Open Source / DevTools — July 2025
+
+Adobe Express Add-ons Hackathon — Web2 / Platform — July 2025
+
+HackerRank Challenges — DSA / Competitive Coding — 2025
+
+HackerEarth Corporate Hackathons — Mixed — 2024–2025
+
+Devpost Corporate Hackathons — Mixed — 2025
+
+🔗 Web3 / Blockchain / Crypto
+
+ETHGlobal Hackathons — Web3 / Ethereum — 2025
+
+Chainlink Hackathons — Web3 / Oracles — 2025
+
+Algorand Hackathon Series — Blockchain — 2025
+
+Questbook Hackathons — Web3 / Grants — 2025
+
+Zora WaveHack — Web3 / Creator Tech — July 2025
+
+Open Hack Buildathon (TON @ EthCC) — Web3 — July 2025
+
+🚀 Space / Science / Hardware
+
+NASA International Space Apps Challenge — Space / Data — Oct 4–5 2025
+
+STMicroelectronics AioT / STM32 Challenges — Embedded / IoT — 2025
+
+🏫 National / Large-Scale Student Hackathons
+
+Smart India Hackathon — Multi-Domain — 2025
+
+NASSCOM Product Conclave Hackathon — Product / Startup — 2025
+
+HackIndia — AI / Web3 — 2025
+
+Junction Hackathon — General Tech — 2025
+
+AngelHack — Startup / Full-stack — 2025
+
+🌍 Regional / Community (Industry-Backed)
+
+MumbaiHacks — AI / Web3 — 2025
+
+HackOdisha 5.0 — AI / FinTech / Web3 — Sept 6–7 2025
+
+Hack4Bengal 4.0 — General Tech — Jun 20–22 2025
+
+HackNeeti 1.0 — Policy / Tech — Jun 20 2025
+
+📡 Telecom / Infra / Hardware
+
+Huawei Sweden Tech Arena — AI / 5G — July 28 2025
+
+Huawei Nuremberg Tech Arena — Smart Energy / AI — Aug 27 2025

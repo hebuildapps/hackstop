@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DashboardClient from '../components/DashboardClient';
+import { getServerSupabase } from '../lib/supabase';
+import type { Database } from '../lib/types/supabase';
+
+type Company = Database['public']['Tables']['companies']['Row'];
+type Challenge = Database['public']['Tables']['challenges']['Row'];
+
+type CompanyWithChallenges = Company & {
+  challenges: Challenge[];
+};
+
+// Fetch initial data server-side
+const supabase = getServerSupabase();
+
+const { data: companies } = await supabase
+  .from('companies')
+  .select(`
+    *,
+    challenges:challenges(*)
+  `)
+  .order('tier', { ascending: true });
+
+const companiesWithChallenges: CompanyWithChallenges[] = (companies as any) || [];
+---
+
+<Layout title="Hackathon Tracker - Command Center">
+  <main class="min-h-screen bg-[#0b0b0b] text-white">
+    <div class="flex min-h-screen">
+      <aside class="w-64 border-r border-zinc-800 bg-[#0b0b0b] px-5 py-6 hidden md:flex md:flex-col">
+        <div class="flex items-center gap-3 mb-8">
+          <div class="w-8 h-8 bg-red-600" />
+          <div class="text-lg font-bold">Hackathon OS</div>
+        </div>
+        <nav class="space-y-2 text-sm text-zinc-400">
+          <a href="/" class="block px-3 py-2 text-white">Home</a>
+          <a href="/hackathons" class="block px-3 py-2 hover:text-white">Hackathons</a>
+          <a
+            href="#"
+            aria-disabled="true"
+            class="flex items-center justify-between gap-3 px-3 py-2 text-zinc-500 cursor-not-allowed select-none"
+          >
+            <span>Trending</span>
+            <span class="text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"></path>
+              </svg>
+            </span>
+          </a>
+          <a
+            href="#"
+            aria-disabled="true"
+            class="flex items-center justify-between gap-3 px-3 py-2 text-zinc-500 cursor-not-allowed select-none"
+          >
+            <span>Resources</span>
+            <span class="text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+                <path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"></path>
+              </svg>
+            </span>
+          </a>
+        </nav>
+      </aside>
+
+      <div class="flex-1">
+        <!-- Header -->
+        <header class="border-b border-zinc-800 bg-black/50 backdrop-blur-xl sticky top-0 z-50">
+          <div class="px-6 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-2 h-2 bg-green-500 animate-pulse"></div>
+              <div class="text-2xl font-bold">Top Hackathons</div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <input
+                type="text"
+                placeholder="Search..."
+                class="bg-zinc-900 border border-zinc-700 px-3 py-2 text-sm text-white outline-none w-56"
+              />
+              <button class="px-3 py-2 bg-zinc-900 border border-zinc-700 text-sm">All Languages</button>
+              <button class="px-3 py-2 bg-zinc-900 border border-zinc-700 text-sm">All Popularity</button>
+              <a
+                href="/hackathons"
+                class="px-3 py-2 bg-zinc-900 border border-zinc-700 text-sm"
+              >
+                Hackathons List
+              </a>
+              <button
+                id="hunt-btn"
+                class="px-3 py-2 bg-red-600 text-white text-sm"
+                data-hunt-button
+              >
+                ⚡ Manual Hunt
+              </button>
+              <button
+                id="add-company-btn"
+                class="px-3 py-2 bg-white text-black text-sm"
+              >
+                + Add Company
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Bento Grid -->
+        <div class="px-6 py-6 overflow-hidden max-h-[calc(100vh-10rem)]">
+          <DashboardClient 
+            client:load 
+            initialCompanies={companiesWithChallenges}
+          />
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+</style>
